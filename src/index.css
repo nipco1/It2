@@ -1,1 +1,105 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "Vazirmatn", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Lalezar", "Vazirmatn", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Courier New", monospace;
+
+  --color-paper: #edeee8;
+  --color-card: #fbfcf9;
+  --color-ink: #1b2432;
+  --color-ink-soft: #4a576d;
+  --color-mute: #8a94a3;
+  --color-line: #d8dbd0;
+  --color-steel: #141c29;
+  --color-accent: #e8590c;
+  --color-accent-deep: #c2470a;
+  --color-teal: #0b7285;
+  --color-ok: #2b8a3e;
+  --color-warn: #e67700;
+  --color-danger: #c92a2a;
+  --color-info: #1971c2;
+}
+
+/* dark theme — overrides the tokens at runtime (Tailwind v4 emits var() refs) */
+.dark {
+  --color-paper: #10151e;
+  --color-card: #18202c;
+  --color-ink: #e9ecf1;
+  --color-ink-soft: #b3bdcc;
+  --color-mute: #7d8a9c;
+  --color-line: #2b3547;
+  --color-steel: #0d131d;
+  color-scheme: dark;
+}
+
+html {
+  font-family: var(--font-sans);
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-accent) 25%, transparent);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--color-ink) 22%, transparent) transparent;
+}
+*::-webkit-scrollbar { width: 7px; height: 7px; }
+*::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--color-ink) 20%, transparent); border-radius: 8px; }
+*::-webkit-scrollbar-track { background: transparent; }
+
+/* textured backgrounds */
+.blueprint {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 34px 34px;
+}
+.gridpaper {
+  background-image: radial-gradient(color-mix(in srgb, var(--color-ink) 8%, transparent) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* motion */
+@keyframes fadeup { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.anim-fadeup { animation: fadeup 0.45s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+.anim-fade { animation: fadein 0.25s ease both; }
+
+@keyframes popin { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: scale(1); } }
+.anim-pop { animation: popin 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.35) both; }
+
+@keyframes slidein { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+.anim-slide { animation: slidein 0.3s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+
+@keyframes toastin { from { opacity: 0; transform: translateY(14px) scale(0.97); } to { opacity: 1; transform: none; } }
+.anim-toast { animation: toastin 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+
+@keyframes pulsedot {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-ok) 45%, transparent); }
+  55% { box-shadow: 0 0 0 5px transparent; }
+}
+.anim-pulse-dot { animation: pulsedot 2.2s ease-out infinite; }
+
+/* focus */
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--color-accent) 60%, transparent);
+  outline-offset: 1px;
+}
+
+/* print: only the report content */
+@media print {
+  aside, header, .print\:hidden, .fixed { display: none !important; }
+  [class*="lg:ps-"] { padding-inline-start: 0 !important; }
+  body, .bg-paper { background: #fff !important; }
+  .anim-fadeup, .anim-pop { animation: none !important; }
+}
